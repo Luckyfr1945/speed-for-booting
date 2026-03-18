@@ -1,0 +1,6 @@
+id=speed_boot_load
+name=Speed Booting and Speed for Loading Game and App
+version=v2.0-EXTREME
+versionCode=2
+author=kyytech
+description=EXTREME boot speed & app/game loading optimizer. Aggressive kernel, VM, I/O, CPU, GPU, memory, and network tuning. USE AT YOUR OWN RISK.

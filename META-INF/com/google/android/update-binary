@@ -1,0 +1,32 @@
+#!/sbin/sh
+
+TMPDIR=/dev/tmp
+rm -rf $TMPDIR
+mkdir -p $TMPDIR
+
+ZIPFILE="$3"
+OUTFD="$2"
+
+mount /data 2>/dev/null
+
+if [ -f /data/adb/magisk/util_functions.sh ]; then
+  . /data/adb/magisk/util_functions.sh
+elif [ -f /data/adb/ksu/bin/ksud ]; then
+  ui_print() { echo "$1"; }
+  MODPATH=/data/adb/modules/speed_boot_load
+  mkdir -p $MODPATH
+else
+  exit 1
+fi
+
+if [ -z "$MODPATH" ]; then
+  setup_flashable
+  set_perm_recursive 0 0 0755 0644
+  install_module
+  exit 0
+fi
+
+ui_print "- Extracting module files"
+unzip -o "$ZIPFILE" -d "$MODPATH" -x 'META-INF/*' >&2
+ui_print "- Done"
+exit 0
